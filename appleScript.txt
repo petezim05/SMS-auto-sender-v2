@@ -1,0 +1,15 @@
+-- Usage: osascript send_sms.applescript "+1234567890" "Your message here"
+on run argv
+    set phoneNumber to item 1 of argv
+    set messageText to item 2 of argv
+    try
+        tell application "Messages"
+            set targetService to 1st service whose service type = SMS
+            set targetBuddy to buddy phoneNumber of targetService
+            send messageText to targetBuddy
+        end tell
+        return "success"
+    on error errMsg
+        return "failure: " & errMsg
+    end try
+end run
